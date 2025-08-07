@@ -1,0 +1,14 @@
+[gd_resource type = "ShaderMaterial" load_steps=6 format=3 uid="uid://d3u18ej3mnhgd"]
+
+[ext_resource type="Shader" uid="uid://cenalyu58smwk" path="res://Shaders/M_box_big.tres" id="6_bw4o8"]
+[ext_resource type="Texture2D" uid="uid://gactqs22bn3u" path="res://Bunker/Textures/T_box_b_N.png" id="1_dcoon"]
+[ext_resource type="Texture2D" uid="uid://bqljr24p5b7ux" path="res://Bunker/Textures/T_box_b_BC.png" id="2_coq0g"]
+[ext_resource type="Texture2D" uid="uid://705ntbg58gnx" path="res://Bunker/Textures/T_box_b_M.png" id="3_5mwap"]
+[ext_resource type="Texture2D" uid="uid://gr48kju8q7yt" path="res://Bunker/Textures/T_box_b_RO.png" id="4_ctiff"]
+[ext_resource type="Texture2D" uid="uid://cmi3s7a18a3n5" path="res://Bunker/Textures/T_box_b_AO.png" id="5_byaea"]
+
+[resource]
+resource_name = "M_box_big"
+render_priority = 0
+shader = ExtResource("6_bw4o8")
+shader_parameter/Generated_T_box_b_N = ExtResource("1_dcoon")

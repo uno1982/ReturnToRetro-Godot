@@ -1,0 +1,11 @@
+[gd_resource type = "ShaderMaterial" load_steps=1 format=3 uid="uid://c15x1v34lwjpo"]
+
+[ext_resource type="Shader" uid="uid://mnc5515uxwt0" path="res://Shaders/MI_Solid_Blue.tres" id="1_3srv5"]
+
+[resource]
+resource_name = "MI_Solid_Blue"
+render_priority = 0
+shader = ExtResource("1_3srv5")
+shader_parameter/Base_Color = Vector4(0.002428, 0.138432, 0.577580, 1.000000)
+shader_parameter/Metallic = 0.000000
+shader_parameter/Roughness = 1.000000

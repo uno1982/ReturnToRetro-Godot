@@ -1,0 +1,14 @@
+[gd_resource type = "ShaderMaterial" load_steps=6 format=3 uid="uid://b340a72uhf4k4"]
+
+[ext_resource type="Shader" uid="uid://wqw3nym3tghs" path="res://Shaders/M_staff.tres" id="6_dhvxc"]
+[ext_resource type="Texture2D" uid="uid://c5qddrdg22wog" path="res://Bunker/Textures/T_staff_N.png" id="1_dxgfv"]
+[ext_resource type="Texture2D" uid="uid://c1gy1y7pqvmfx" path="res://Bunker/Textures/T_staff_BC.png" id="2_dx6kd"]
+[ext_resource type="Texture2D" uid="uid://d4dxots7wws8v" path="res://Bunker/Textures/T_staff_M.png" id="3_cwfo8"]
+[ext_resource type="Texture2D" uid="uid://cwsfadqu71wph" path="res://Bunker/Textures/T_staff_RO.png" id="4_dk4ie"]
+[ext_resource type="Texture2D" uid="uid://jdrs6xyj6hny" path="res://Bunker/Textures/T_staff_AO.png" id="5_bidrr"]
+
+[resource]
+resource_name = "M_staff"
+render_priority = 0
+shader = ExtResource("6_dhvxc")
+shader_parameter/Generated_T_staff_N = ExtResource("1_dxgfv")

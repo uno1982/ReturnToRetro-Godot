@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://c1uxlhrxjxdyl"]
+
+[ext_resource type="PackedScene" uid="uid://dsowpehfyn1p1" path="res://LevelPrototyping/Meshes/SM_QuarterCylinder.glb" id="1_dbx7x"]
+[ext_resource type="Material" uid="uid://fb718ftpjmy0" path="res://LevelPrototyping/Textures/MI_Cobble.tres" id="2_d3tny"]
+
+[node name="SM_QuarterCylinder" instance=ExtResource("1_dbx7x")]
+
+[node name="Mesh" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_d3tny")

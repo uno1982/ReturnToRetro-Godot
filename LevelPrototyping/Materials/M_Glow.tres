@@ -1,0 +1,9 @@
+[gd_resource type = "ShaderMaterial" load_steps=1 format=3 uid="uid://y5n8uy4b1781"]
+
+[ext_resource type="Shader" uid="uid://5xl8dr8u4ww0" path="res://Shaders/M_Glow.tres" id="1_44bcb"]
+
+[resource]
+resource_name = "M_Glow"
+render_priority = 0
+shader = ExtResource("1_44bcb")
+shader_parameter/Base_Color = Vector4(1.000000, 0.612952, 0.016631, 1.000000)

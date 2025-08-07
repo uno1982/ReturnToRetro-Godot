@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://xoxlu1hctmi0"]
+
+[ext_resource type="PackedScene" uid="uid://dp82xw0qt6b5a" path="res://Bunker/Meshes/SM_column.glb" id="1_c37xk"]
+[ext_resource type="Material" uid="uid://c0u7kk5660w3x" path="res://Bunker/Materials/M_column.tres" id="2_d0bwb"]
+
+[node name="SM_column" instance=ExtResource("1_c37xk")]
+
+[node name="Mesh" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_d0bwb")

@@ -1,0 +1,14 @@
+[gd_resource type = "ShaderMaterial" load_steps=5 format=3 uid="uid://c0u7kk5660w3x"]
+
+[ext_resource type="Shader" uid="uid://c7ay5ed0etyiy" path="res://Shaders/M_column.tres" id="5_bnc30"]
+[ext_resource type="Texture2D" uid="uid://dam6v485ap3ag" path="res://Bunker/Textures/T_column_N.png" id="1_dt24s"]
+[ext_resource type="Texture2D" uid="uid://bf67etpl0ya6x" path="res://Bunker/Textures/T_column_BC.png" id="2_cnub6"]
+[ext_resource type="Texture2D" uid="uid://dovua42bswb6p" path="res://Bunker/Textures/T_column_RO.png" id="3_b3vqj"]
+[ext_resource type="Texture2D" uid="uid://clpq15ajwiidu" path="res://Bunker/Textures/T_column_AO.png" id="4_pxhyg"]
+
+[resource]
+resource_name = "M_column"
+render_priority = 0
+shader = ExtResource("5_bnc30")
+shader_parameter/Generated_T_column_N = ExtResource("1_dt24s")
+shader_parameter/color = Vector4(0.000000, 0.000000, 0.000000, 1.000000)

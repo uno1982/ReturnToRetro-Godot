@@ -1,0 +1,14 @@
+[gd_resource type = "ShaderMaterial" load_steps=6 format=3 uid="uid://bx85y7l1bbre5"]
+
+[ext_resource type="Shader" uid="uid://fp0fq0se7ejl" path="res://Shaders/M_box_medium.tres" id="6_d4agn"]
+[ext_resource type="Texture2D" uid="uid://cyg6wq4kfgdwg" path="res://Bunker/Textures/T_box_medium__N.png" id="1_6tjme"]
+[ext_resource type="Texture2D" uid="uid://boevcji4v0rf1" path="res://Bunker/Textures/T_box_medium_BC.png" id="2_dpv7v"]
+[ext_resource type="Texture2D" uid="uid://cuisj5ojorq7e" path="res://Bunker/Textures/T_box_medium_M.png" id="3_da64o"]
+[ext_resource type="Texture2D" uid="uid://bjnii4hn7d0ts" path="res://Bunker/Textures/T_box_medium_RO.png" id="4_dsy2u"]
+[ext_resource type="Texture2D" uid="uid://ct6c7kxphyenv" path="res://Bunker/Textures/T_box_medium_AO.png" id="5_d22dj"]
+
+[resource]
+resource_name = "M_box_medium"
+render_priority = 0
+shader = ExtResource("6_d4agn")
+shader_parameter/Generated_T_box_medium__N = ExtResource("1_6tjme")

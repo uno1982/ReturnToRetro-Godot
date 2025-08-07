@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://ctj6n6oyliyn7"]
+
+[ext_resource type="PackedScene" uid="uid://dl5lddb1bgxkr" path="res://Bunker/Meshes/SM_lamp_02.glb" id="1_c2l43"]
+[ext_resource type="Material" uid="uid://b340a72uhf4k4" path="res://Bunker/Materials/M_staff.tres" id="2_cyux7"]
+[ext_resource type="Material" uid="uid://couhya04rxq1q" path="res://Bunker/Materials/M_emisisve.tres" id="3_btxlx"]
+
+[node name="SM_lamp_02" instance=ExtResource("1_c2l43")]
+
+[node name="Mesh" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_cyux7")
+surface_material_override/1 = ExtResource("3_btxlx")

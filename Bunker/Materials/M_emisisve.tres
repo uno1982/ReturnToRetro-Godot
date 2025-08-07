@@ -1,0 +1,9 @@
+[gd_resource type = "ShaderMaterial" load_steps=1 format=3 uid="uid://couhya04rxq1q"]
+
+[ext_resource type="Shader" uid="uid://bdbjxwxvu3b4f" path="res://Shaders/M_emisisve.tres" id="1_kmltt"]
+
+[resource]
+resource_name = "M_emisisve"
+render_priority = 0
+shader = ExtResource("1_kmltt")
+shader_parameter/color = Vector4(0.735000, 0.664516, 0.382200, 1.000000)

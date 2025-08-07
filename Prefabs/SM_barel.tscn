@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cc4h8t6au3qdh"]
+
+[ext_resource type="PackedScene" uid="uid://caal2x3rj2cx5" path="res://Bunker/Meshes/SM_barel.glb" id="1_bj7q4"]
+[ext_resource type="Material" uid="uid://cxst5b62ff3u2" path="res://Bunker/Materials/M_barrel_3.tres" id="2_bjviu"]
+
+[node name="SM_barel" instance=ExtResource("1_bj7q4")]
+
+[node name="Mesh" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_bjviu")

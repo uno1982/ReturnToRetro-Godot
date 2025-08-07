@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://mmd7b1hv3c2v"]
+
+[ext_resource type="Texture2D" uid="uid://d05lgw2mmo8go" path="res://Bunker/Textures/T_wall_concrete_N.png" id="1_i7tqp"]
+[ext_resource type="Texture2D" uid="uid://dtlhc0axw4wnl" path="res://Bunker/Textures/T_wall_concrete_BC.png" id="2_amppw"]
+[ext_resource type="Texture2D" uid="uid://7hil7jfrkqqt" path="res://Bunker/Textures/T_plates_concrete_AO.png" id="3_irgoc"]
+[ext_resource type="Texture2D" uid="uid://dkxvk3p2vae86" path="res://Bunker/Textures/T_wall_concrete_RO.png" id="4_60tvx"]
+[ext_resource type="Shader" uid="uid://dw3uxsiu0t863" path="res://Shaders/M_wall_cancrete.tres" id="5_dcuh5"]
+
+[resource]
+resource_name = "M_wall_cancrete"
+render_priority = 0
+shader = ExtResource("5_dcuh5")
+shader_parameter/Albedo = ExtResource("2_amppw")
+shader_parameter/color = Vector4(0, 0, 0, 1)
+shader_parameter/Roughness = ExtResource("4_60tvx")
+shader_parameter/Ambient = ExtResource("3_irgoc")
+shader_parameter/Generated_T_wall_concrete_N = ExtResource("1_i7tqp")

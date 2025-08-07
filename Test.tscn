@@ -1,0 +1,823 @@
+[gd_scene load_steps=17 format=3 uid="uid://duavgvk00sep1"]
+
+[ext_resource type="PackedScene" uid="uid://b0e2vn23wl38g" path="res://Prefabs/SM_ChamferCube.tscn" id="1_dov3n"]
+[ext_resource type="Script" uid="uid://h5ktq382xcfd" path="res://scripts/main_vr_init.gd" id="1_rc7cs"]
+[ext_resource type="PackedScene" uid="uid://c1uxlhrxjxdyl" path="res://Prefabs/SM_QuarterCylinder.tscn" id="2_c3inv"]
+[ext_resource type="PackedScene" uid="uid://teh7pdwbonkq" path="res://Prefabs/SM_Cube.tscn" id="4_bti6n"]
+[ext_resource type="PackedScene" uid="uid://cc4h8t6au3qdh" path="res://Prefabs/SM_barel.tscn" id="5_8t471"]
+[ext_resource type="PackedScene" uid="uid://dwca43gxtjx8p" path="res://Prefabs/SM_box_big.tscn" id="6_hcg5b"]
+[ext_resource type="PackedScene" uid="uid://bowqrm41ekx16" path="res://Prefabs/SM_wall_concrete.tscn" id="7_dpv1b"]
+[ext_resource type="PackedScene" uid="uid://cdvuj4e8gvi4y" path="res://Prefabs/SM_Plates_concrete.tscn" id="8_cn0ay"]
+[ext_resource type="PackedScene" uid="uid://ctj6n6oyliyn7" path="res://Prefabs/SM_lamp_02.tscn" id="9_1a0t2"]
+[ext_resource type="PackedScene" uid="uid://1vkijukoaoh5" path="res://Prefabs/SM_box_medium.tscn" id="10_un7xn"]
+[ext_resource type="PackedScene" uid="uid://xoxlu1hctmi0" path="res://Prefabs/SM_column.tscn" id="11_c2qtr"]
+[ext_resource type="PackedScene" uid="uid://bd1tdh5f18l23" path="res://Prefabs/Cylinder.tscn" id="12_c4bfq"]
+[ext_resource type="PackedScene" uid="uid://dkekhcprptgni" path="res://Prefabs/Cylinder_1.tscn" id="13_c4bfq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rc7cs"]
+sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+
+[sub_resource type="Sky" id="Sky_d1b21"]
+sky_material = SubResource("ProceduralSkyMaterial_rc7cs")
+
+[sub_resource type="Environment" id="Environment_ilduj"]
+background_mode = 2
+sky = SubResource("Sky_d1b21")
+tonemap_mode = 2
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_intensity = 0.85
+glow_strength = 0.66
+glow_blend_mode = 0
+volumetric_fog_enabled = true
+volumetric_fog_albedo = Color(0.529067, 0.529067, 0.529067, 1)
+
+[node name="Root" type="Node3D"]
+script = ExtResource("1_rc7cs")
+player_spawn_path = NodePath("PlayerStart")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ilduj")
+
+[node name="SM_ChamferCube2" parent="." instance=ExtResource("1_dov3n")]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 10.5, 0.500126, 23.114)
+
+[node name="SM_QuarterCylinder13" parent="." instance=ExtResource("2_c3inv")]
+transform = Transform3D(-4, 0, 0, 0, 1, 0, 0, 0, -4, 22, 0, 7)
+
+[node name="SM_ChamferCube3" parent="." instance=ExtResource("1_dov3n")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 7.7129, 0.500126, 19.8046)
+
+[node name="SM_QuarterCylinder12" parent="." instance=ExtResource("2_c3inv")]
+transform = Transform3D(0, 0, -4, 0, 1, 0, 4, 0, 0, 22, 0, 7)
+
+[node name="SM_QuarterCylinder14" parent="." instance=ExtResource("2_c3inv")]
+transform = Transform3D(0, 0, 4, 0, 1, 0, -4, 0, 0, 22, 0, 7)
+
+[node name="SM_QuarterCylinder11" parent="." instance=ExtResource("2_c3inv")]
+transform = Transform3D(4, 0, 0, 0, 1, 0, 0, 0, 4, 22, 0, 7)
+
+[node name="PlayerStart" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.72489, 2.28194, 18.5436)
+
+[node name="SM_ChamferCube" parent="." instance=ExtResource("1_dov3n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7044, 0.500126, 2.15298)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.829037, 0, -0.559193, -0.559193, 0, 0.829037, 0, 1, 0, 15.5, 0.9, 16.5)
+light_energy = 1.468
+light_volumetric_fog_energy = 2.0
+shadow_enabled = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 4.98477, 2.75611, 5.31786)
+light_color = Color(0.976471, 0.968627, 0.678431, 1)
+light_energy = 16.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 7.97594, 2.58125, 4.51546)
+light_color = Color(0.976471, 0.968627, 0.678431, 1)
+light_energy = 16.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, 1, 0, 1, 0, 11.6509, 3.95108, 4.36726)
+light_color = Color(0.976005, 0.967143, 0.676526, 1)
+light_energy = 16.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+
+[node name="SM_Cube8" parent="." instance=ExtResource("4_bti6n")]
+transform = Transform3D(30, 0, 0, 0, 0, -1, 0, 11.25, 0, 0, 7, 0)
+
+[node name="SM_Cube11" parent="." instance=ExtResource("4_bti6n")]
+transform = Transform3D(0, 11.25, 0, 0, 0, -1, -25, 0, 0, 19.1, 7, 36)
+
+[node name="SM_ChamferCube4" parent="." instance=ExtResource("1_dov3n")]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 26.2552, 0.500126, 24.3664)
+
+[node name="SM_ChamferCube5" parent="." instance=ExtResource("1_dov3n")]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 27.9999, 0.500126, 32.4767)
+
+[node name="SM_ChamferCube6" parent="." instance=ExtResource("1_dov3n")]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 26.2552, 0.500126, 3.88162)
+
+[node name="SM_ChamferCube7" parent="." instance=ExtResource("1_dov3n")]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 26.2552, 0.500126, 9.66744)
+
+[node name="SM_barel" parent="." instance=ExtResource("5_8t471")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.4834, 0, 35.4232)
+
+[node name="SM_box_big" parent="." instance=ExtResource("6_hcg5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9008, 0, 35.3293)
+
+[node name="SM_wall_concrete" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.011, 1e-06, 35.79)
+
+[node name="SM_wall_concrete2" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.011, 1e-06, 35.79)
+
+[node name="SM_wall_concrete3" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.011, 1e-06, 35.79)
+
+[node name="SM_wall_concrete4" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.011, 1e-06, 35.79)
+
+[node name="SM_wall_concrete5" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.011, 1e-06, 35.79)
+
+[node name="SM_wall_concrete6" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.011, 1e-06, 35.79)
+
+[node name="SM_wall_concrete7" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.011, 1e-06, 35.79)
+
+[node name="SM_wall_concrete8" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.01096, 1e-06, 35.79)
+
+[node name="SM_wall_concrete9" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.01096, 1e-06, 35.79)
+
+[node name="SM_wall_concrete10" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.01096, 1e-06, 35.79)
+
+[node name="SM_wall_concrete11" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 1e-06, 33.0043)
+
+[node name="SM_wall_concrete12" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 0, 30.0043)
+
+[node name="SM_wall_concrete13" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 0, 27.0043)
+
+[node name="SM_wall_concrete14" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0135, 0, 24.0043)
+
+[node name="SM_wall_concrete15" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 0, 21.0043)
+
+[node name="SM_wall_concrete16" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 0, 18.0043)
+
+[node name="SM_wall_concrete17" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 0, 15.0043)
+
+[node name="SM_wall_concrete18" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 0, 12.0043)
+
+[node name="SM_wall_concrete19" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 0, 9.00426)
+
+[node name="SM_wall_concrete20" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 0, 6.00426)
+
+[node name="SM_wall_concrete21" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 0, 3.00426)
+
+[node name="SM_wall_concrete22" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 1e-06, 36.0043)
+
+[node name="SM_wall_concrete23" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.011, 0, -0.01004)
+
+[node name="SM_wall_concrete24" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.011, 0, -0.01004)
+
+[node name="SM_wall_concrete25" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.011, 0, -0.01004)
+
+[node name="SM_wall_concrete26" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.011, 0, -0.01004)
+
+[node name="SM_wall_concrete27" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.011, 0, -0.01004)
+
+[node name="SM_wall_concrete28" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.011, 0, -0.01004)
+
+[node name="SM_wall_concrete29" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.01096, 0, -0.01004)
+
+[node name="SM_wall_concrete30" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.01096, 0, -0.01004)
+
+[node name="SM_wall_concrete31" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.01096, 0, -0.01004)
+
+[node name="SM_wall_concrete32" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.011, 0, -0.01004)
+
+[node name="SM_Plates_concrete" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
+
+[node name="SM_Plates_concrete2" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 3)
+
+[node name="SM_Plates_concrete3" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
+
+[node name="SM_Plates_concrete4" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 3)
+
+[node name="SM_Plates_concrete5" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 3)
+
+[node name="SM_Plates_concrete6" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 3)
+
+[node name="SM_Plates_concrete7" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 3)
+
+[node name="SM_Plates_concrete8" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 3)
+
+[node name="SM_Plates_concrete9" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 3)
+
+[node name="SM_Plates_concrete10" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 3)
+
+[node name="SM_Plates_concrete11" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6)
+
+[node name="SM_Plates_concrete12" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
+
+[node name="SM_Plates_concrete13" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 6)
+
+[node name="SM_Plates_concrete14" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 6)
+
+[node name="SM_Plates_concrete15" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 6)
+
+[node name="SM_Plates_concrete16" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 6)
+
+[node name="SM_Plates_concrete17" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 6)
+
+[node name="SM_Plates_concrete18" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 6)
+
+[node name="SM_Plates_concrete19" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 6)
+
+[node name="SM_Plates_concrete20" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 6)
+
+[node name="SM_Plates_concrete21" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 9)
+
+[node name="SM_Plates_concrete22" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 9)
+
+[node name="SM_Plates_concrete23" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 9)
+
+[node name="SM_Plates_concrete24" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 9)
+
+[node name="SM_Plates_concrete25" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 9)
+
+[node name="SM_Plates_concrete26" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 9)
+
+[node name="SM_Plates_concrete27" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 9)
+
+[node name="SM_Plates_concrete28" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 9)
+
+[node name="SM_Plates_concrete29" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 9)
+
+[node name="SM_Plates_concrete30" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 9)
+
+[node name="SM_Plates_concrete31" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 12)
+
+[node name="SM_Plates_concrete32" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 12)
+
+[node name="SM_Plates_concrete33" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 12)
+
+[node name="SM_Plates_concrete34" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 12)
+
+[node name="SM_Plates_concrete35" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 12)
+
+[node name="SM_Plates_concrete36" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 12)
+
+[node name="SM_Plates_concrete37" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 12)
+
+[node name="SM_Plates_concrete38" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 12)
+
+[node name="SM_Plates_concrete39" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 12)
+
+[node name="SM_Plates_concrete40" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 12)
+
+[node name="SM_Plates_concrete41" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 15)
+
+[node name="SM_Plates_concrete42" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 15)
+
+[node name="SM_Plates_concrete43" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 15)
+
+[node name="SM_Plates_concrete44" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 15)
+
+[node name="SM_Plates_concrete45" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 15)
+
+[node name="SM_Plates_concrete46" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 15)
+
+[node name="SM_Plates_concrete47" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 15)
+
+[node name="SM_Plates_concrete48" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 15)
+
+[node name="SM_Plates_concrete49" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 15)
+
+[node name="SM_Plates_concrete50" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 15)
+
+[node name="SM_Plates_concrete51" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 18)
+
+[node name="SM_Plates_concrete52" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 18)
+
+[node name="SM_Plates_concrete53" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 18)
+
+[node name="SM_Plates_concrete54" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 18)
+
+[node name="SM_Plates_concrete55" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 18)
+
+[node name="SM_Plates_concrete56" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 18)
+
+[node name="SM_Plates_concrete57" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 18)
+
+[node name="SM_Plates_concrete58" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 18)
+
+[node name="SM_Plates_concrete59" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 18)
+
+[node name="SM_Plates_concrete60" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 18)
+
+[node name="SM_Plates_concrete61" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 21)
+
+[node name="SM_Plates_concrete62" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 21)
+
+[node name="SM_Plates_concrete63" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 21)
+
+[node name="SM_Plates_concrete64" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 21)
+
+[node name="SM_Plates_concrete65" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 21)
+
+[node name="SM_Plates_concrete66" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 21)
+
+[node name="SM_Plates_concrete67" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 21)
+
+[node name="SM_Plates_concrete68" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 21)
+
+[node name="SM_Plates_concrete69" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 21)
+
+[node name="SM_Plates_concrete70" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 21)
+
+[node name="SM_Plates_concrete71" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 24)
+
+[node name="SM_Plates_concrete72" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 24)
+
+[node name="SM_Plates_concrete73" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 24)
+
+[node name="SM_Plates_concrete74" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 24)
+
+[node name="SM_Plates_concrete75" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 24)
+
+[node name="SM_Plates_concrete76" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 24)
+
+[node name="SM_Plates_concrete77" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 24)
+
+[node name="SM_Plates_concrete78" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 24)
+
+[node name="SM_Plates_concrete79" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 24)
+
+[node name="SM_Plates_concrete80" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 24)
+
+[node name="SM_Plates_concrete81" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 27)
+
+[node name="SM_Plates_concrete82" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 27)
+
+[node name="SM_Plates_concrete83" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 27)
+
+[node name="SM_Plates_concrete84" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 27)
+
+[node name="SM_Plates_concrete85" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 27)
+
+[node name="SM_Plates_concrete86" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 27)
+
+[node name="SM_Plates_concrete87" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 27)
+
+[node name="SM_Plates_concrete88" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 27)
+
+[node name="SM_Plates_concrete89" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 27)
+
+[node name="SM_Plates_concrete90" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 27)
+
+[node name="SM_Plates_concrete91" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 30)
+
+[node name="SM_Plates_concrete92" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 30)
+
+[node name="SM_Plates_concrete93" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 30)
+
+[node name="SM_Plates_concrete94" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 30)
+
+[node name="SM_Plates_concrete95" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 30)
+
+[node name="SM_Plates_concrete96" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 30)
+
+[node name="SM_Plates_concrete97" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 30)
+
+[node name="SM_Plates_concrete98" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 30)
+
+[node name="SM_Plates_concrete99" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 30)
+
+[node name="SM_Plates_concrete100" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 30)
+
+[node name="SM_Plates_concrete101" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 33)
+
+[node name="SM_Plates_concrete102" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 33)
+
+[node name="SM_Plates_concrete103" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 33)
+
+[node name="SM_Plates_concrete104" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 33)
+
+[node name="SM_Plates_concrete105" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 33)
+
+[node name="SM_Plates_concrete106" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 33)
+
+[node name="SM_Plates_concrete107" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 33)
+
+[node name="SM_Plates_concrete108" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 33)
+
+[node name="SM_Plates_concrete109" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 33)
+
+[node name="SM_Plates_concrete110" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 33)
+
+[node name="SM_Plates_concrete111" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 36)
+
+[node name="SM_Plates_concrete112" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 36)
+
+[node name="SM_Plates_concrete113" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 36)
+
+[node name="SM_Plates_concrete114" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 36)
+
+[node name="SM_Plates_concrete115" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 36)
+
+[node name="SM_Plates_concrete116" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 36)
+
+[node name="SM_Plates_concrete117" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 36)
+
+[node name="SM_Plates_concrete118" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 36)
+
+[node name="SM_Plates_concrete119" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, 36)
+
+[node name="SM_Plates_concrete120" parent="." instance=ExtResource("8_cn0ay")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 36)
+
+[node name="SM_wall_concrete33" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.011, 3, 35.79)
+
+[node name="SM_wall_concrete34" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.011, 3, 35.79)
+
+[node name="SM_wall_concrete35" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.011, 3, 35.79)
+
+[node name="SM_wall_concrete36" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.011, 3, 35.79)
+
+[node name="SM_wall_concrete37" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.011, 3, 35.79)
+
+[node name="SM_wall_concrete38" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.011, 3, 35.79)
+
+[node name="SM_wall_concrete39" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.011, 3, 35.79)
+
+[node name="SM_wall_concrete40" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.01096, 3, 35.79)
+
+[node name="SM_wall_concrete41" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.01096, 3, 35.79)
+
+[node name="SM_wall_concrete42" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.01096, 3, 35.79)
+
+[node name="SM_wall_concrete43" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 33.0043)
+
+[node name="SM_wall_concrete44" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 30.0043)
+
+[node name="SM_wall_concrete45" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 27.0043)
+
+[node name="SM_wall_concrete46" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0135, 3, 24.0043)
+
+[node name="SM_wall_concrete47" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 21.0043)
+
+[node name="SM_wall_concrete48" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 18.0043)
+
+[node name="SM_wall_concrete49" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 15.0043)
+
+[node name="SM_wall_concrete50" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 12.0043)
+
+[node name="SM_wall_concrete51" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 9.00426)
+
+[node name="SM_wall_concrete52" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 6.00426)
+
+[node name="SM_wall_concrete53" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 3.00426)
+
+[node name="SM_wall_concrete54" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.0139, 3, 36.0043)
+
+[node name="SM_wall_concrete55" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.011, 3, -0.01004)
+
+[node name="SM_wall_concrete56" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.011, 3, -0.01004)
+
+[node name="SM_wall_concrete57" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.011, 3, -0.01004)
+
+[node name="SM_wall_concrete58" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.011, 3, -0.01004)
+
+[node name="SM_wall_concrete59" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.011, 3, -0.01004)
+
+[node name="SM_wall_concrete60" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.011, 3, -0.01004)
+
+[node name="SM_wall_concrete61" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.01096, 3, -0.01004)
+
+[node name="SM_wall_concrete62" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.01096, 3, -0.01004)
+
+[node name="SM_wall_concrete63" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.01096, 3, -0.01004)
+
+[node name="SM_wall_concrete64" parent="." instance=ExtResource("7_dpv1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.011, 3, -0.01004)
+
+[node name="SM_lamp_02" parent="." instance=ExtResource("9_1a0t2")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.3273, 3.94076, 0.189961)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 15.3535, 3.93049, 1.03819)
+light_color = Color(1, 0.92549, 0.705882, 1)
+light_energy = 16.0
+shadow_enabled = true
+omni_range = 6.46562
+
+[node name="SM_box_medium" parent="." instance=ExtResource("10_un7xn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4888, -0.00021, 35.3069)
+
+[node name="SM_column" parent="." instance=ExtResource("11_c2qtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.8006, -0.00021, 0.157031)
+
+[node name="Cylinder3" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 28.9343)
+
+[node name="Cylinder4" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 28.9343)
+
+[node name="Cylinder5" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 25.3334)
+
+[node name="Cylinder6" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 25.3334)
+
+[node name="Cylinder7" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 22.0462)
+
+[node name="Cylinder8" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 22.0462)
+
+[node name="Cylinder9" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 19.5281)
+
+[node name="Cylinder10" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 19.5281)
+
+[node name="Cylinder11" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 15.8307)
+
+[node name="Cylinder12" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 15.8307)
+
+[node name="Cylinder13" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 12.2299)
+
+[node name="Cylinder14" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 12.2299)
+
+[node name="Cylinder15" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 8.94261)
+
+[node name="Cylinder16" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 8.94261)
+
+[node name="Cylinder19" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 5.32917)
+
+[node name="Cylinder20" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 5.32917)
+
+[node name="Cylinder21" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 2.04192)
+
+[node name="Cylinder22" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 2.04192)
+
+[node name="Cylinder17" parent="." instance=ExtResource("12_c4bfq")]
+transform = Transform3D(0.25, 0, 0, 0, 1.75, 0, 0, 0, 0.25, 28.2, 0.8, 32.9571)
+
+[node name="Cylinder18" parent="." instance=ExtResource("13_c4bfq")]
+transform = Transform3D(0.05, 0, 0, 0, 0.5, 0, 0, 0, 0.05, 28.2, 1.72613, 32.9571)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 28.2065, 2.26952, 12.1861)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 4.85928
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 28.2065, 2.26952, 8.98478)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+omni_range = 5.10206
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 28.2065, 2.26952, 25.3111)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 4.97047
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 28.2065, 2.26952, 19.5534)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 4.9458
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 28.2065, 2.26952, 15.8663)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+omni_range = 4.91229
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 28.2065, 2.26952, 22.0404)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+omni_range = 5.50828
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 28.2065, 2.26952, 32.9256)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 6.399
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 28.2065, 2.26952, 28.9222)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+omni_range = 5.63597
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="."]
+transform = Transform3D(4.37114e-08, -3.82137e-15, -1, -8.74228e-08, -1, 0, -1, 8.74228e-08, -4.37114e-08, 28.2065, 2.26952, 5.30681)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+shadow_enabled = true
+omni_range = 4.70115
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="."]
+transform = Transform3D(4.37114e-08, -3.82137e-15, -1, -8.74228e-08, -1, 0, -1, 8.74228e-08, -4.37114e-08, 28.2065, 2.26952, 2.10333)
+light_color = Color(1, 0.945098, 0.32549, 1)
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
+omni_range = 4.49304
+
+[node name="PlayerSpawn" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.44976, 1.20016, 15.2426)

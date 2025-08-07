@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bowqrm41ekx16"]
+
+[ext_resource type="PackedScene" uid="uid://byjmuretb640a" path="res://Bunker/Meshes/SM_wall_concrete.glb" id="1_ballv"]
+[ext_resource type="Material" uid="uid://mmd7b1hv3c2v" path="res://Bunker/Materials/M_wall_cancrete.tres" id="2_cemyb"]
+
+[node name="SM_wall_concrete" instance=ExtResource("1_ballv")]
+
+[node name="Mesh" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_cemyb")

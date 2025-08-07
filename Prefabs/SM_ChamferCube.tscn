@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0e2vn23wl38g"]
+
+[ext_resource type="PackedScene" uid="uid://hfk3djliwpw0" path="res://LevelPrototyping/Meshes/SM_ChamferCube.glb" id="1_e7n6v"]
+[ext_resource type="Material" uid="uid://eurxx14kkvwb" path="res://LevelPrototyping/Textures/MI_Wood.tres" id="2_ba26r"]
+
+[node name="SM_ChamferCube" instance=ExtResource("1_e7n6v")]
+
+[node name="Mesh" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_ba26r")

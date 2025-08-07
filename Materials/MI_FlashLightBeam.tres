@@ -1,0 +1,24 @@
+[gd_resource type = "ShaderMaterial" load_steps=3 format=3 uid="uid://bq4idrcpe1p52"]
+
+[ext_resource type="Shader" uid="uid://d1qfphyjbay4s" path="res://Shaders/MI_FlashLightBeam.tres" id="3_d3fwm"]
+[ext_resource type="Texture2D" uid="uid://ctfghvp8ld6sf" path="res:///Engine/EngineVolumetrics/LightBeam/Materials/T_EV_LightBeam_Falloff_01.png" id="1_bblyd"]
+[ext_resource type="Texture2D" uid="uid://bcuj5jr1ck085" path="res:///Engine/EngineVolumetrics/LightBeam/Materials/T_EV_LightBeam_Falloff_02.png" id="2_b3dnk"]
+
+[resource]
+resource_name = "MI_FlashLightBeam"
+render_priority = 0
+shader = ExtResource("3_d3fwm")
+shader_parameter/UseDepthFade = true
+shader_parameter/UseTextureOverlay = false
+shader_parameter/TextureScaleX = 1.000000
+shader_parameter/TextureScaleY = 1.000000
+shader_parameter/PanningSpeed = 1.000000
+shader_parameter/TextureContrast = 0.800000
+shader_parameter/FalloffTexture = ExtResource("1_bblyd")
+shader_parameter/Opacity = 0.200000
+shader_parameter/NearFadeDistance = 5.600962
+shader_parameter/Fade_when_Far = true
+shader_parameter/FarFadeDistance = 0.500000
+shader_parameter/FarFadeOffset = 1024.000000
+shader_parameter/DensityDistance = 2220.924805
+shader_parameter/Color = Vector4(0.848958, 0.795010, 0.486382, 4.000000)

@@ -1,0 +1,14 @@
+[gd_resource type = "ShaderMaterial" load_steps=6 format=3 uid="uid://cxst5b62ff3u2"]
+
+[ext_resource type="Shader" uid="uid://cbh21v2uw86my" path="res://Shaders/M_barrel_3.tres" id="6_4rfix"]
+[ext_resource type="Texture2D" uid="uid://0qrg8in5x7f1" path="res://Bunker/Textures/T_barrel_N.png" id="1_cphmd"]
+[ext_resource type="Texture2D" uid="uid://4ri8hochf43t" path="res://Bunker/Textures/T_barrel_green_BC.png" id="2_dylfa"]
+[ext_resource type="Texture2D" uid="uid://fugg8td5lylh" path="res://Bunker/Textures/T_barrel_M.png" id="3_ernd0"]
+[ext_resource type="Texture2D" uid="uid://bhudp2xm1daep" path="res://Bunker/Textures/T_barrel_RO.png" id="4_kwbdh"]
+[ext_resource type="Texture2D" uid="uid://cs3rawfplc1h5" path="res://Bunker/Textures/T_barrel_AO.png" id="5_vnguq"]
+
+[resource]
+resource_name = "M_barrel_3"
+render_priority = 0
+shader = ExtResource("6_4rfix")
+shader_parameter/Generated_T_barrel_N = ExtResource("1_cphmd")

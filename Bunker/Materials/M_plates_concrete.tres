@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://cb14fxlkyvs41"]
+
+[ext_resource type="Texture2D" uid="uid://b1pv43pvltkuj" path="res://Bunker/Textures/T_plates_concrete_N.png" id="1_n3rop"]
+[ext_resource type="Texture2D" uid="uid://y2yihorgd1jk" path="res://Bunker/Textures/T_plates_concrete_BC.png" id="2_wq8fe"]
+[ext_resource type="Texture2D" uid="uid://b4mppp5oom33q" path="res://Bunker/Textures/T_plates_concrete_RO.png" id="4_qa5cd"]
+[ext_resource type="Shader" uid="uid://csgs1qcu3xj1v" path="res://Shaders/M_plates_concrete.tres" id="5_c5yte"]
+
+[resource]
+resource_name = "M_plates_concrete"
+render_priority = 0
+shader = ExtResource("5_c5yte")
+shader_parameter/Color = ExtResource("2_wq8fe")
+shader_parameter/color = Vector4(0, 0, 0, 1)
+shader_parameter/Roughness = ExtResource("4_qa5cd")
+shader_parameter/Generated_T_plates_concrete_N = ExtResource("1_n3rop")

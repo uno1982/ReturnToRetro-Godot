@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bd1tdh5f18l23"]
+
+[ext_resource type="PackedScene" uid="uid://bwd8gn5frr3mq" path="res://Engine/BasicShapes/Cylinder.glb" id="1_ckaok"]
+[ext_resource type="Material" uid="uid://b782ehjolhb76" path="res://Engine/BasicShapes/BasicShapeMaterial.tres" id="2_clxtw"]
+
+[node name="Cylinder" instance=ExtResource("1_ckaok")]
+
+[node name="Mesh" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_clxtw")

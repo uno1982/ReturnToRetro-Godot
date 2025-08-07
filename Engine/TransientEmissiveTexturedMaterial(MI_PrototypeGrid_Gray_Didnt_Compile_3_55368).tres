@@ -1,0 +1,11 @@
+[gd_resource type = "ShaderMaterial" load_steps=3 format=3 uid="uid://c3i0abvbeua6n"]
+
+[ext_resource type="Shader" uid="uid://bvk3hutjrykav" path="res://Shaders/EmissiveTexturedMaterial(MI_PrototypeGrid_Gray_Didnt_Compile_3_55368).tres" id="3_ydf7c"]
+[ext_resource type="Texture2D" uid="uid://d2sxeiasdj72s" path="res://LevelPrototyping/Textures/T_GridChecker_A.png" id="1_2y26h"]
+[ext_resource type="Texture2D" uid="uid://d2qf3fpboqyb8" path="res://" id="2_cj78c"]
+
+[resource]
+resource_name = "EmissiveTexturedMaterial(MI_PrototypeGrid_Gray_Didnt_Compile_3_55368)"
+render_priority = 0
+shader = ExtResource("3_ydf7c")
+shader_parameter/Texture = ExtResource("2_cj78c")

@@ -1,0 +1,11 @@
+[gd_resource type = "ShaderMaterial" load_steps=2 format=3 uid="uid://eurxx14kkvwb"]
+
+[ext_resource type="Shader" uid="uid://0l3511dchd4c" path="res://Shaders/MI_Wood.tres" id="2_ciihi"]
+[ext_resource type="Texture2D" uid="uid://v6alv0v3vfml" path="res://LevelPrototyping/Textures/wood.png" id="1_c2an6"]
+
+[resource]
+resource_name = "MI_Wood"
+render_priority = 0
+shader = ExtResource("2_ciihi")
+shader_parameter/Texture = ExtResource("1_c2an6")
+shader_parameter/UV_6 = Vector4(4.465155, 5.139145, 0.000000, 1.000000)

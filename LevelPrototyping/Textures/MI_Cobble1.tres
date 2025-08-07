@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=3 format=3 uid="uid://cy83xso1hl6ji"]
+
+[ext_resource type="Texture2D" uid="uid://bv7a1pey66xqt" path="res://LevelPrototyping/Textures/cobble.png" id="1_cutfg"]
+[ext_resource type="Shader" uid="uid://d4c4da65ypyph" path="res://Shaders/MI_Cobble1.tres" id="2_dokop"]
+
+[resource]
+resource_name = "MI_Cobble1"
+render_priority = 0
+shader = ExtResource("2_dokop")
+shader_parameter/UV_8 = Vector4(46.025, 8.82296, 0, 1)
+shader_parameter/Texture = ExtResource("1_cutfg")

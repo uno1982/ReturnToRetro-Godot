@@ -1,0 +1,341 @@
+[gd_resource type="VisualShader" load_steps=15 format=3 uid="uid://dw3uxsiu0t863"]
+
+[ext_resource type="Texture2D" uid="uid://dtlhc0axw4wnl" path="res://Bunker/Textures/T_wall_concrete_BC.png" id="1_y4j6y"]
+[ext_resource type="Texture2D" uid="uid://dkxvk3p2vae86" path="res://Bunker/Textures/T_wall_concrete_RO.png" id="3_bnsm2"]
+[ext_resource type="Texture2D" uid="uid://5ne573w6whhq" path="res://Bunker/Textures/T_wall_concrete_AO.png" id="4_d18ai"]
+
+[sub_resource type="VisualShaderNodeMultiplyAdd" id="VisualShaderNodeMultiplyAdd_f3v7qcrkvnxr"]
+default_input_values = [0, Vector3(0, 0, 0), 1, Vector3(0.5, 0.5, 0.5), 2, Vector3(0.5, 0.5, 0.5)]
+op_type = 2
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_4ffpe"]
+parameter_name = "Albedo"
+texture_filter = 1
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_c25cml0uugsa2"]
+expanded_output_ports = [0]
+source = 5
+texture = ExtResource("1_y4j6y")
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_wfyes"]
+parameter_name = "Roughness"
+texture_filter = 1
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_efjmn"]
+parameter_name = "Ambient"
+texture_filter = 1
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_c25syk7ffnd4r"]
+size = Vector2(980, 1250)
+expression = "//NormalTexture:3(null)
+vec4 Normal3 = texture( input2, UV );
+Normal3 = Normal3 * vec4(2, 2, 2, 2) - vec4(1, 1, 1, 1);
+output0 = Normal3.xyz;
+output1 = Normal3.x;
+output2 = Normal3.y;
+output3 = Normal3.z;
+output3 = Normal3.w;
+output5 = Normal3;
+"
+
+[sub_resource type="VisualShaderNodeTexture2DParameter" id="VisualShaderNodeTexture2DParameter_c25sy645ug7l3"]
+parameter_name = "Generated_T_wall_concrete_N"
+texture_type = 2
+texture_filter = 1
+
+[sub_resource type="VisualShaderNodeVec4Parameter" id="VisualShaderNodeVec4Parameter_gsj2kf7xewi7"]
+expanded_output_ports = [0]
+parameter_name = "color"
+default_value_enabled = true
+default_value = Vector4(0, 0, 0, 1)
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_biij0kfwku53w"]
+expanded_output_ports = [0]
+source = 5
+texture = ExtResource("3_bnsm2")
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_bih2sipdh8a3s"]
+expanded_output_ports = [0]
+source = 5
+texture = ExtResource("4_d18ai")
+texture_type = 1
+
+[sub_resource type="VisualShaderNodeGlobalExpression" id="VisualShaderNodeGlobalExpression_qibhjvjv5pfj"]
+size = Vector2(940, 380)
+expression = "//Exported with UnrealToGodot : https://www.fab.com/listings/61983625-664c-4308-9b26-edfd58d41002
+float saturate(float val)
+{
+	return clamp( val, 0.0, 1.0 );
+}
+vec2 saturate2(vec2 val)
+{
+	return clamp( val, 0.0, 1.0 );
+}
+vec3 saturate3(vec3 val)
+{
+	return clamp( val, 0.0, 1.0 );
+}
+vec2 mul( mat2 mat, vec2 vector )
+{
+	return mat * vector;
+}
+float rcp(float val)
+{
+	return 1.0 / val;
+}
+void sincos( float x, out float s, out float c )
+{
+	s = sin(x);
+	c = cos(x);
+}
+vec2 UnitVectorToOctahedron( vec3 Nparam )
+{
+Nparam.xy /= vec2( dot( vec3(1.0,1.0,1.0), abs(Nparam) ), dot( vec3(1.0,1.0,1.0), abs(Nparam) ) );
+if( Nparam.z <= 0.0 )
+{
+	vec2 val = vec2(-1,-1);	if ( Nparam.x >= 0.0 && Nparam.y >= 0.0 ) val = vec2(1,1);	Nparam.xy = ( 1.0 - abs(Nparam.yx) ) * val;
+}
+return Nparam.xy;
+}
+vec3 RotateAboutAxis(vec4 NormalizedRotationAxisAndAngle, vec3 PositionOnAxis, vec3 Position)
+{
+vec3 ClosestPointOnAxis = PositionOnAxis + NormalizedRotationAxisAndAngle.xyz * dot(NormalizedRotationAxisAndAngle.xyz, Position - PositionOnAxis);
+vec3 UAxis = Position - ClosestPointOnAxis;
+vec3 VAxis = cross(NormalizedRotationAxisAndAngle.xyz, UAxis);
+float CosAngle;
+float SinAngle;
+sincos(NormalizedRotationAxisAndAngle.w, SinAngle, CosAngle); 
+vec3 R = UAxis * CosAngle + VAxis * SinAngle;
+vec3 RotatedPosition = ClosestPointOnAxis + R;
+return RotatedPosition - Position;
+}
+vec3 hash_noise_range_UTG( vec3 p ) {
+p *= mat3(vec3(127.1, 311.7, -53.7), vec3(269.5, 183.3, 77.1), vec3(-301.7, 27.3, 215.3));
+return 2.0 * fract(fract(p)*4375.55) -1.;
+}
+"
+
+[resource]
+code = "shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_lambert, specular_schlick_ggx;
+
+uniform sampler2D Albedo : filter_nearest;
+uniform vec4 color = vec4(0.000000, 0.000000, 0.000000, 1.000000);
+uniform sampler2D Roughness : filter_nearest;
+uniform sampler2D Ambient : filter_nearest;
+uniform sampler2D Generated_T_wall_concrete_N : hint_normal, filter_nearest;
+
+
+// GlobalExpression:0
+	//Exported with UnrealToGodot : https://www.fab.com/listings/61983625-664c-4308-9b26-edfd58d41002
+	float saturate(float val)
+	{
+		return clamp( val, 0.0, 1.0 );
+	}
+	vec2 saturate2(vec2 val)
+	{
+		return clamp( val, 0.0, 1.0 );
+	}
+	vec3 saturate3(vec3 val)
+	{
+		return clamp( val, 0.0, 1.0 );
+	}
+	vec2 mul( mat2 mat, vec2 vector )
+	{
+		return mat * vector;
+	}
+	float rcp(float val)
+	{
+		return 1.0 / val;
+	}
+	void sincos( float x, out float s, out float c )
+	{
+		s = sin(x);
+		c = cos(x);
+	}
+	vec2 UnitVectorToOctahedron( vec3 Nparam )
+	{
+	Nparam.xy /= vec2( dot( vec3(1.0,1.0,1.0), abs(Nparam) ), dot( vec3(1.0,1.0,1.0), abs(Nparam) ) );
+	if( Nparam.z <= 0.0 )
+	{
+		vec2 val = vec2(-1,-1);	if ( Nparam.x >= 0.0 && Nparam.y >= 0.0 ) val = vec2(1,1);	Nparam.xy = ( 1.0 - abs(Nparam.yx) ) * val;
+	}
+	return Nparam.xy;
+	}
+	vec3 RotateAboutAxis(vec4 NormalizedRotationAxisAndAngle, vec3 PositionOnAxis, vec3 Position)
+	{
+	vec3 ClosestPointOnAxis = PositionOnAxis + NormalizedRotationAxisAndAngle.xyz * dot(NormalizedRotationAxisAndAngle.xyz, Position - PositionOnAxis);
+	vec3 UAxis = Position - ClosestPointOnAxis;
+	vec3 VAxis = cross(NormalizedRotationAxisAndAngle.xyz, UAxis);
+	float CosAngle;
+	float SinAngle;
+	sincos(NormalizedRotationAxisAndAngle.w, SinAngle, CosAngle); 
+	vec3 R = UAxis * CosAngle + VAxis * SinAngle;
+	vec3 RotatedPosition = ClosestPointOnAxis + R;
+	return RotatedPosition - Position;
+	}
+	vec3 hash_noise_range_UTG( vec3 p ) {
+	p *= mat3(vec3(127.1, 311.7, -53.7), vec3(269.5, 183.3, 77.1), vec3(-301.7, 27.3, 215.3));
+	return 2.0 * fract(fract(p)*4375.55) -1.;
+	}
+	
+
+void fragment() {
+	vec4 n_out2p0;
+// Texture2D:2
+	n_out2p0 = texture(Albedo, UV);
+
+
+// Vector4Parameter:5
+	vec4 n_out5p0 = color;
+
+
+	vec4 n_out6p0;
+// Texture2D:6
+	n_out6p0 = texture(Roughness, UV);
+
+
+	vec4 n_out7p0;
+// Texture2D:7
+	n_out7p0 = texture(Ambient, UV);
+
+
+	vec3 n_out3p0;
+	float n_out3p1;
+	float n_out3p2;
+	float n_out3p3;
+	float n_out3p4;
+	vec4 n_out3p5;
+// Expression:3
+	n_out3p0 = vec3(0.0, 0.0, 0.0);
+	n_out3p1 = 0.0;
+	n_out3p2 = 0.0;
+	n_out3p3 = 0.0;
+	n_out3p4 = 0.0;
+	n_out3p5 = vec4(0.0, 0.0, 0.0, 0.0);
+	{
+		//NormalTexture:3(null)
+		vec4 Normal3 = texture( Generated_T_wall_concrete_N, UV );
+		Normal3 = Normal3 * vec4(2, 2, 2, 2) - vec4(1, 1, 1, 1);
+		n_out3p0 = Normal3.xyz;
+		n_out3p1 = Normal3.x;
+		n_out3p2 = Normal3.y;
+		n_out3p3 = Normal3.z;
+		n_out3p3 = Normal3.w;
+		n_out3p5 = Normal3;
+		
+	}
+
+
+// MultiplyAdd:18
+	vec3 n_in18p1 = vec3(0.50000, 0.50000, 0.50000);
+	vec3 n_in18p2 = vec3(0.50000, 0.50000, 0.50000);
+	vec3 n_out18p0 = fma(n_out3p0, n_in18p1, n_in18p2);
+
+
+// Output:0
+	ALBEDO = vec3(n_out2p0.xyz);
+	METALLIC = n_out5p0.x;
+	ROUGHNESS = n_out6p0.x;
+	AO = n_out7p0.x;
+	NORMAL_MAP = n_out18p0;
+
+
+}
+"
+graph_offset = Vector2(-811.955, 197.932)
+nodes/vertex/0/position = Vector2(0, 0)
+nodes/vertex/19/node = SubResource("VisualShaderNodeGlobalExpression_qibhjvjv5pfj")
+nodes/vertex/19/position = Vector2(264, 288)
+nodes/vertex/19/size = Vector2(940, 380)
+nodes/vertex/19/input_ports = ""
+nodes/vertex/19/output_ports = ""
+nodes/vertex/19/expression = "//Exported with UnrealToGodot : https://www.fab.com/listings/61983625-664c-4308-9b26-edfd58d41002
+float saturate(float val)
+{
+	return clamp( val, 0.0, 1.0 );
+}
+vec2 saturate2(vec2 val)
+{
+	return clamp( val, 0.0, 1.0 );
+}
+vec3 saturate3(vec3 val)
+{
+	return clamp( val, 0.0, 1.0 );
+}
+vec2 mul( mat2 mat, vec2 vector )
+{
+	return mat * vector;
+}
+float rcp(float val)
+{
+	return 1.0 / val;
+}
+void sincos( float x, out float s, out float c )
+{
+	s = sin(x);
+	c = cos(x);
+}
+vec2 UnitVectorToOctahedron( vec3 Nparam )
+{
+Nparam.xy /= vec2( dot( vec3(1.0,1.0,1.0), abs(Nparam) ), dot( vec3(1.0,1.0,1.0), abs(Nparam) ) );
+if( Nparam.z <= 0.0 )
+{
+	vec2 val = vec2(-1,-1);	if ( Nparam.x >= 0.0 && Nparam.y >= 0.0 ) val = vec2(1,1);	Nparam.xy = ( 1.0 - abs(Nparam.yx) ) * val;
+}
+return Nparam.xy;
+}
+vec3 RotateAboutAxis(vec4 NormalizedRotationAxisAndAngle, vec3 PositionOnAxis, vec3 Position)
+{
+vec3 ClosestPointOnAxis = PositionOnAxis + NormalizedRotationAxisAndAngle.xyz * dot(NormalizedRotationAxisAndAngle.xyz, Position - PositionOnAxis);
+vec3 UAxis = Position - ClosestPointOnAxis;
+vec3 VAxis = cross(NormalizedRotationAxisAndAngle.xyz, UAxis);
+float CosAngle;
+float SinAngle;
+sincos(NormalizedRotationAxisAndAngle.w, SinAngle, CosAngle); 
+vec3 R = UAxis * CosAngle + VAxis * SinAngle;
+vec3 RotatedPosition = ClosestPointOnAxis + R;
+return RotatedPosition - Position;
+}
+vec3 hash_noise_range_UTG( vec3 p ) {
+p *= mat3(vec3(127.1, 311.7, -53.7), vec3(269.5, 183.3, 77.1), vec3(-301.7, 27.3, 215.3));
+return 2.0 * fract(fract(p)*4375.55) -1.;
+}
+"
+nodes/fragment/0/position = Vector2(0, 0)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_c25cml0uugsa2")
+nodes/fragment/2/position = Vector2(-1400, -680)
+nodes/fragment/3/node = SubResource("VisualShaderNodeExpression_c25syk7ffnd4r")
+nodes/fragment/3/position = Vector2(-2260, -160)
+nodes/fragment/3/size = Vector2(980, 1250)
+nodes/fragment/3/input_ports = "0,3,input0;1,0,input1;2,8,input2;"
+nodes/fragment/3/output_ports = "0,4,output0;1,0,output1;2,0,output2;3,0,output3;4,0,output4;5,5,output5;"
+nodes/fragment/3/expression = "//NormalTexture:3(null)
+vec4 Normal3 = texture( input2, UV );
+Normal3 = Normal3 * vec4(2, 2, 2, 2) - vec4(1, 1, 1, 1);
+output0 = Normal3.xyz;
+output1 = Normal3.x;
+output2 = Normal3.y;
+output3 = Normal3.z;
+output3 = Normal3.w;
+output5 = Normal3;
+"
+nodes/fragment/4/node = SubResource("VisualShaderNodeTexture2DParameter_c25sy645ug7l3")
+nodes/fragment/4/position = Vector2(-2600, -240)
+nodes/fragment/5/node = SubResource("VisualShaderNodeVec4Parameter_gsj2kf7xewi7")
+nodes/fragment/5/position = Vector2(-920, 20)
+nodes/fragment/6/node = SubResource("VisualShaderNodeTexture_biij0kfwku53w")
+nodes/fragment/6/position = Vector2(-860, 840)
+nodes/fragment/7/node = SubResource("VisualShaderNodeTexture_bih2sipdh8a3s")
+nodes/fragment/7/position = Vector2(-580, 440)
+nodes/fragment/18/node = SubResource("VisualShaderNodeMultiplyAdd_f3v7qcrkvnxr")
+nodes/fragment/18/position = Vector2(-600, -160)
+nodes/fragment/19/node = SubResource("VisualShaderNodeTexture2DParameter_4ffpe")
+nodes/fragment/19/position = Vector2(-1840, -720)
+nodes/fragment/20/node = SubResource("VisualShaderNodeTexture2DParameter_wfyes")
+nodes/fragment/20/position = Vector2(-1180, 880)
+nodes/fragment/21/node = SubResource("VisualShaderNodeTexture2DParameter_efjmn")
+nodes/fragment/21/position = Vector2(-1160, 520)
+nodes/fragment/connections = PackedInt32Array(2, 0, 0, 0, 5, 0, 0, 2, 6, 0, 0, 3, 7, 0, 0, 6, 3, 0, 18, 0, 4, 0, 3, 2, 18, 0, 0, 9, 19, 0, 2, 2, 20, 0, 6, 2, 21, 0, 7, 2)
