@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://duavgvk00sep1"]
+[gd_scene load_steps=18 format=3 uid="uid://duavgvk00sep1"]
 
 [ext_resource type="PackedScene" uid="uid://b0e2vn23wl38g" path="res://Prefabs/SM_ChamferCube.tscn" id="1_dov3n"]
 [ext_resource type="Script" uid="uid://h5ktq382xcfd" path="res://scripts/main_vr_init.gd" id="1_rc7cs"]
@@ -13,33 +13,34 @@
 [ext_resource type="PackedScene" uid="uid://xoxlu1hctmi0" path="res://Prefabs/SM_column.tscn" id="11_c2qtr"]
 [ext_resource type="PackedScene" uid="uid://bd1tdh5f18l23" path="res://Prefabs/Cylinder.tscn" id="12_c4bfq"]
 [ext_resource type="PackedScene" uid="uid://dkekhcprptgni" path="res://Prefabs/Cylinder_1.tscn" id="13_c4bfq"]
+[ext_resource type="Texture2D" uid="uid://piwm88jd05ft" path="res://scenes/sky/textures/autumn_field_puresky_1k.exr" id="14_ilduj"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rc7cs"]
-sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
-ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_rdfvj"]
+panorama = ExtResource("14_ilduj")
 
-[sub_resource type="Sky" id="Sky_d1b21"]
-sky_material = SubResource("ProceduralSkyMaterial_rc7cs")
+[sub_resource type="Sky" id="Sky_g27v3"]
+sky_material = SubResource("PanoramaSkyMaterial_rdfvj")
+radiance_size = 2
 
-[sub_resource type="Environment" id="Environment_ilduj"]
+[sub_resource type="Environment" id="Environment_iw7q2"]
 background_mode = 2
-sky = SubResource("Sky_d1b21")
-tonemap_mode = 2
+sky = SubResource("Sky_g27v3")
 sdfgi_enabled = true
 sdfgi_use_occlusion = true
 glow_enabled = true
-glow_intensity = 0.85
-glow_strength = 0.66
+glow_normalized = true
+glow_intensity = 8.0
+glow_strength = 0.64
 glow_blend_mode = 0
+fog_sky_affect = 0.192
 volumetric_fog_enabled = true
-volumetric_fog_albedo = Color(0.529067, 0.529067, 0.529067, 1)
+volumetric_fog_density = 0.032
+volumetric_fog_albedo = Color(0.67069, 0.67069, 0.67069, 1)
+volumetric_fog_sky_affect = 0.743
 
 [node name="Root" type="Node3D"]
 script = ExtResource("1_rc7cs")
 player_spawn_path = NodePath("PlayerStart")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_ilduj")
 
 [node name="SM_ChamferCube2" parent="." instance=ExtResource("1_dov3n")]
 transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 10.5, 0.500126, 23.114)
@@ -674,9 +675,10 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.3273, 3.94076, 0.189961)
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(0, 0, -1, 0, -1, 0, -1, 0, 0, 15.3535, 3.93049, 1.03819)
 light_color = Color(1, 0.92549, 0.705882, 1)
-light_energy = 16.0
+light_energy = 5.0
+light_volumetric_fog_energy = 5.0
 shadow_enabled = true
-omni_range = 6.46562
+omni_range = 6.3809
 
 [node name="SM_box_medium" parent="." instance=ExtResource("10_un7xn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4888, -0.00021, 35.3069)
@@ -821,3 +823,17 @@ omni_range = 4.49304
 
 [node name="PlayerSpawn" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.44976, 1.20016, 15.2426)
+
+[node name="SkySphere" type="Node3D" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SkySphere"]
+environment = SubResource("Environment_iw7q2")
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="SkySphere"]
+transform = Transform3D(-0.740676, -0.426125, -0.519439, -2.94952e-08, -0.773132, 0.634245, -0.671863, 0.46977, 0.57264, 0, 0, 0)
+light_energy = 0.5
+shadow_enabled = true
+shadow_opacity = 0.61
+shadow_blur = 0.1
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 32.7
